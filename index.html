@@ -113,7 +113,7 @@ const wrap=document.getElementById('wrap');
 function fit(){const s=Math.min(innerWidth/540,innerHeight/960);wrap.style.transform='translate(-50%,-50%) scale('+s+')'}
 fit();addEventListener('resize',fit);
 const cap=document.getElementById('cap'),sheet=document.getElementById('sheet'),chap=document.getElementById('chap'),logo=document.getElementById('logo'),prog=document.querySelector('#prog i'),memo=document.getElementById('memo'),au=document.getElementById('au'),ctl=document.getElementById('ctl'),menu=document.getElementById('start');
-function words(t){const out=[];t.split(/(\*[^*]+\*)/).forEach(p=>{if(!p)return;const k=p[0]=='*';if(k)out.push({w:p.slice(1,-1).split(' ').join(' '),k});else p.split(' ').filter(Boolean).forEach(w=>{if(/^[.?!:,;]+$/.test(w)&&out.length)out[out.length-1].w+=w;else out.push({w,k})})});return out}
+function words(t){const out=[];t.split(/(\*[^*]+\*)/).forEach(p=>{if(!p)return;const k=p[0]=='*';if(k)out.push({w:p.slice(1,-1).split(' ').join(' '),k});else p.split(' ').filter(Boolean).forEach(w=>{if(/^[.?!:,;]+$/.test(w)&&out.length)out[out.length-1].w+=w;else out.push({w,k})})});return out}
 Object.values(EX).forEach(e=>{e.lines.forEach(l=>l.W=words(l.t));e.ids=[...new Set(e.lines.flatMap(l=>l.vis))];e.total=e.lines[e.lines.length-1].end+2.2});
 let X,L,els={},cur=-1,lastSheet='',lastMemo='',t0=0,raf=0,paused=false,tp=0,ht=0,total=0;
 const hasA=()=>au.getAttribute('src');
